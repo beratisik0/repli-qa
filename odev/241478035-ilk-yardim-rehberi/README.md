@@ -2,6 +2,8 @@
 
 Kullanıcının doğal dildeki acil durum veya ilk yardım sorusunu alarak metin, ses veya karakter **üretmeden** yalnızca [`catalog.json`](catalog.json) içindeki doğrulanmış **24 gerçek YouTube ilk yardım kesiti** ve **1 güvenli fallback (`FALLBACK_01`)** arasından en uygun `clip_id` seçimini yapan karar motoru.
 
+- **Canlı Yayın (Vercel):** https://repli-qa-ivory.vercel.app
+
 ## Kurulum ve Çalıştırma (3 Komut)
 
 Python 3.10+ gerekir; haricî paket bağımlılığı yoktur.
