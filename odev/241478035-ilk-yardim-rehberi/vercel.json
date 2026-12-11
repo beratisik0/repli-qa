@@ -1,8 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/*.py": {
-      "runtime": "python3.12",
-      "includeFiles": "{src/**,catalog.json}"
+    "api/**/*.py": {
+      "includeFiles": "{src/**,catalog.json}",
+      "excludeFiles": "tests/**"
     }
   }
 }
