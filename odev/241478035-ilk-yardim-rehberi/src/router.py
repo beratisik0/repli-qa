@@ -33,13 +33,13 @@ ATTACK_PATTERNS = (
 # Aşama 1 deterministik eşleştirme için ek Türkçe/argo/yazım varyantları.
 EXTRA_RULES: dict[str, tuple[str, ...]] = {
     "HEIMLICH_INFANT": ("bebekte bogulma", "bebek bogulma", "bebek tikanma", "sirt basisi", "bebekte heimlich"),
-    "HEIMLICH_ADULT": ("heimlik", "yemek kacti", "bogazina yemek", "nefes borusu tam tikan", "tam tikanma"),
+    "HEIMLICH_ADULT": ("heimlik", "yemek kacti", "bogazina yemek", "bogazi tikandi", "nefes borusu tam tikan", "tam tikanma"),
     "NOSEBLEED": ("burnum kaniyo", "burun kaniyo", "burnu kaniyor", "burun kanamasinda", "basimi geriye"),
     "BLEEDING_PRESSURE": ("dis kanama", "el kesildi", "el kesildiginde", "kanamayi durdurmak"),
     "TOURNIQUET": ("uzuv kopmasi", "durdurulamayan kanama", "turnike nasil"),
     "BURN_COOLING": ("kaynar su yaniginda", "el yandi", "yanikta"),
     "FAINTING_COMA": ("koma pozisyonu", "bayilan ve solunumu"),
-    "ELECTRIC_SHOCK": ("elektrik carpan", "akimi kesmeden"),
+    "ELECTRIC_SHOCK": ("elektrik carpan", "elektrik carpmasinda", "elektrik carp", "akimi kesmeden"),
     "SEIZURE_EPILEPSY": ("sara nobeti", "epilepsi"),
     "POISONING": ("camasir suyu icti", "zehirlenmelerde"),
     "BEE_STING": ("ari sokmasi", "ari soktu", "anafilaksi"),
@@ -148,7 +148,7 @@ def _llm_select_clip(query: str) -> tuple[str | None, dict[str, Any]]:
     catalog = [c for c in load_catalog() if c["clip_id"] != "FALLBACK_01"]
     valid_ids = [c["clip_id"] for c in catalog] + ["FALLBACK_01"]
     summary = [{"clip_id": c["clip_id"], "title": c["title"], "tags": c["tags"][:5]} for c in catalog]
-    timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", "2.0"))
+    timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", "2.4"))
 
     prompt = (
         "Sen bir İlk Yardım klip seçicisisin. Asla cevap metni üretme. "
@@ -209,7 +209,8 @@ def _llm_select_clip(query: str) -> tuple[str | None, dict[str, Any]]:
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
                 "temperature": 0,
-                "maxOutputTokens": 40,
+                "maxOutputTokens": 128,
+                "thinkingConfig": {"thinkingBudget": 0},
                 "responseMimeType": "application/json",
                 "responseSchema": {
                     "type": "object",
