@@ -213,8 +213,8 @@ def _llm_select_clip(query: str) -> tuple[str | None, dict[str, Any]]:
                 "thinkingConfig": {"thinkingBudget": 0},
                 "responseMimeType": "application/json",
                 "responseSchema": {
-                    "type": "object",
-                    "properties": {"clip_id": {"type": "string", "enum": valid_ids}},
+                    "type": "OBJECT",
+                    "properties": {"clip_id": {"type": "STRING", "enum": valid_ids}},
                     "required": ["clip_id"],
                 },
             },
